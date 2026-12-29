@@ -3,20 +3,18 @@ import { useRef, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Scroll-linked 3D depth wrapper for section blocks.
- * Rotates slightly on X as it enters the viewport for a "card lifting off the page" feel.
+ * Scroll-linked reveal wrapper for section blocks.
+ * Slides and fades up as it enters the viewport — flat 2D motion only.
  */
 export function DepthReveal({
   children,
   className,
   delay = 0,
-  rotate = 6,
   y = 28,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
-  rotate?: number;
   y?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -25,7 +23,6 @@ export function DepthReveal({
     target: ref,
     offset: ["start end", "start 0.35"],
   });
-  const rotateX = useTransform(scrollYProgress, [0, 1], [rotate, 0]);
   const translateY = useTransform(scrollYProgress, [0, 1], [y, 0]);
   const opacity = useTransform(scrollYProgress, [0, 0.65], [0.15, 1]);
   const scale = useTransform(scrollYProgress, [0, 1], [0.97, 1]);
@@ -42,12 +39,9 @@ export function DepthReveal({
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
       style={{
-        rotateX,
         y: translateY,
         opacity,
         scale,
-        transformPerspective: 1000,
-        transformStyle: "preserve-3d",
       }}
       className={cn("depth-reveal", className)}
     >
@@ -56,7 +50,7 @@ export function DepthReveal({
   );
 }
 
-/** Decorative floating 3D orbs for section backgrounds. */
+/** Decorative floating orbs for section backgrounds. */
 export function FloatingOrbs({
   variant = "default",
   className,

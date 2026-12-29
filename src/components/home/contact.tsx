@@ -1,14 +1,21 @@
 ﻿import { zodResolver } from "@hookform/resolvers/zod";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState, type ReactNode, type SelectHTMLAttributes } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { ArrowRight, CheckCircle2, Mail, ShieldCheck, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Loader2,
+  Mail,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { SectionHeading } from "@/components/reveal";
-import { TiltCard } from "@/components/ui/tilt";
 import { DepthReveal } from "@/components/ui/depth";
 import { SectionStage } from "@/components/ui/section-stage";
 import { budgetScopes, projectTypes } from "@/data/content";
@@ -35,11 +42,11 @@ const PROCESS_STEPS = [
   },
   {
     title: "Scope",
-    body: "We align on stack, timeline, and what â€œdoneâ€ actually means.",
+    body: "We align on stack, timeline, and what “done” actually means.",
   },
   {
     title: "Build",
-    body: "Shipping in public where possible â€” demos, repos, and honest progress.",
+    body: "Shipping in public where possible — demos, repos, and honest progress.",
   },
 ] as const;
 
@@ -47,6 +54,7 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
   const [status, setStatus] = useState<Status>("idle");
   const [delivery, setDelivery] = useState<Delivery>("email");
   const [persistError, setPersistError] = useState<string | null>(null);
+  const reduce = useReducedMotion();
   const settings = usePublicSiteSettings();
   const endpoint = settings.formspreeId
     ? `https://formspree.io/f/${settings.formspreeId}`
@@ -136,7 +144,7 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
       className={standalone ? "border-t-0" : undefined}
     >
       <div className="grid gap-12 lg:grid-cols-12">
-        <DepthReveal className="lg:col-span-5" rotate={6}>
+        <DepthReveal className="lg:col-span-5">
           <div className="section-heading-hud">
             <SectionHeading
               eyebrow="Contact"
@@ -158,142 +166,185 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
               {settings.email || site.email}
             </a>
           ) : null}
-          <div className="mt-8 space-y-3">
+
+          {/* Animated stepper */}
+          <div className="mt-10">
             <p className="mono text-[11px] uppercase tracking-[0.18em] text-subtle">
               What happens next
             </p>
-            <ul className="space-y-3">
+            <ol className="relative mt-5 space-y-0">
+              <span
+                aria-hidden
+                className="absolute bottom-6 left-[15px] top-6 w-px bg-gradient-to-b from-accent/60 via-border to-transparent"
+              />
               {PROCESS_STEPS.map((step, i) => (
-                <li key={step.title}>
-                  <TiltCard
-                    intensity={5}
-                    glare={false}
-                    className="frame-panel rounded-xl border border-border/80 bg-card/70 shadow-[var(--shadow-border)]"
-                  >
-                    <div className="relative z-10 flex gap-3 p-3.5">
-                      <span className="mono mt-0.5 text-[11px] text-accent">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <div>
-                        <p className="text-sm font-medium text-foreground">{step.title}</p>
-                        <p className="mt-0.5 text-sm text-muted-foreground">{step.body}</p>
-                      </div>
-                    </div>
-                  </TiltCard>
-                </li>
+                <motion.li
+                  key={step.title}
+                  initial={reduce ? false : { opacity: 0, x: -12 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.5 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: reduce ? 0 : i * 0.12,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="group relative flex gap-4 pb-8 last:pb-0"
+                >
+                  <span className="relative z-10 flex size-[31px] shrink-0 items-center justify-center rounded-full border border-border bg-card shadow-[var(--shadow-border)] transition-all duration-300 group-hover:border-accent/50 group-hover:shadow-[0_0_16px_-4px_var(--accent)]">
+                    <span className="mono text-[10px] text-accent">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </span>
+                  <div className="min-w-0 pt-0.5">
+                    <p className="text-sm font-medium text-foreground">{step.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+                  </div>
+                </motion.li>
               ))}
-            </ul>
+            </ol>
           </div>
         </DepthReveal>
-        <DepthReveal delay={0.1} className="lg:col-span-7" rotate={4}>
-          {status === "success" ? (
-            <div className="glass rounded-xl border border-border bg-card p-8 shadow-[var(--shadow-border)]">
-              <CheckCircle2 className="size-8 text-emerald-300" />
-              <h3 className="mt-4 font-display text-2xl tracking-tight">
-                {delivery === "formspree"
-                  ? "Message sent."
-                  : delivery === "inbox"
-                    ? "Message received."
-                    : "Your email client should be open."}
-              </h3>
-              <p className="mt-3 text-sm text-muted-foreground">
-                {delivery === "formspree"
-                  ? "Thanks â€” I'll get back to you as soon as I can."
-                  : delivery === "inbox"
-                    ? "Your note is in the studio inbox. You can also email directly if it's urgent."
-                    : `If nothing opened, email me directly at ${settings.email || site.email}. Your message is also saved as a local draft on this device.`}
-              </p>
-              <Button className="mt-6" onClick={() => setStatus("idle")}>
-                Send another
-              </Button>
-            </div>
-          ) : (
-            <form
-              onSubmit={form.handleSubmit(onSubmit)}
-              className="glass space-y-4 rounded-xl border border-border bg-card p-5 shadow-[var(--shadow-border)] sm:p-7"
-              noValidate
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                  <Sparkles className="size-3.5 text-accent-2" />
-                  Project brief
+
+        <DepthReveal delay={0.1} className="lg:col-span-7">
+          <AnimatePresence mode="wait">
+            {status === "success" ? (
+              <motion.div
+                key="success"
+                initial={reduce ? false : { opacity: 0, scale: 0.96, filter: "blur(6px)" }}
+                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                className="glass rounded-xl border border-border bg-card p-8 shadow-[var(--shadow-border)]"
+              >
+                <CheckCircle2 className="size-8 text-emerald-300" />
+                <h3 className="mt-4 font-display text-2xl tracking-tight">
+                  {delivery === "formspree"
+                    ? "Message sent."
+                    : delivery === "inbox"
+                      ? "Message received."
+                      : "Your email client should be open."}
+                </h3>
+                <p className="mt-3 text-sm text-muted-foreground">
+                  {delivery === "formspree"
+                    ? "Thanks — I'll get back to you as soon as I can."
+                    : delivery === "inbox"
+                      ? "Your note is in the studio inbox. You can also email directly if it's urgent."
+                      : `If nothing opened, email me directly at ${settings.email || site.email}. Your message is also saved as a local draft on this device.`}
                 </p>
-                <p className="flex items-center gap-1.5 text-xs text-subtle">
-                  <ShieldCheck className="size-3.5 text-emerald-300" />
-                  Stored in studio inbox
-                </p>
-              </div>
-              <Field label="Name" error={form.formState.errors.name?.message}>
-                <Input autoComplete="name" {...form.register("name")} />
-              </Field>
-              <Field label="Email" error={form.formState.errors.email?.message}>
-                <Input type="email" autoComplete="email" {...form.register("email")} />
-              </Field>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Project Type" error={form.formState.errors.projectType?.message}>
-                  <SelectNative {...form.register("projectType")}>
-                    <option value="">Selectâ€¦</option>
-                    {projectTypes.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </SelectNative>
+                <Button className="mt-6" onClick={() => setStatus("idle")}>
+                  Send another
+                </Button>
+              </motion.div>
+            ) : (
+              <motion.form
+                key="form"
+                onSubmit={form.handleSubmit(onSubmit)}
+                initial={false}
+                className="glass space-y-4 rounded-xl border border-border bg-card p-5 shadow-[var(--shadow-border)] sm:p-7"
+                noValidate
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                    <Sparkles className="size-3.5 text-accent-2" />
+                    Project brief
+                  </p>
+                  <p className="flex items-center gap-1.5 text-xs text-subtle">
+                    <ShieldCheck className="size-3.5 text-emerald-300" />
+                    Stored in studio inbox
+                  </p>
+                </div>
+                <Field label="Name" error={form.formState.errors.name?.message}>
+                  <Input autoComplete="name" {...form.register("name")} />
                 </Field>
-                <Field label="Budget / Scope" error={form.formState.errors.budget?.message}>
-                  <SelectNative {...form.register("budget")}>
-                    <option value="">Selectâ€¦</option>
-                    {budgetScopes.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </SelectNative>
+                <Field label="Email" error={form.formState.errors.email?.message}>
+                  <Input type="email" autoComplete="email" {...form.register("email")} />
                 </Field>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {projectTypes.slice(0, 8).map((t) => (
-                  <button
-                    key={t}
-                    type="button"
-                    onClick={() => form.setValue("projectType", t, { shouldDirty: true })}
-                    className={cn(
-                      "chip-glow rounded-full border px-3 py-1 text-xs",
-                      projectType === t
-                        ? "border-accent bg-accent-soft text-accent"
-                        : "border-border bg-background text-muted-foreground",
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field label="Project Type" error={form.formState.errors.projectType?.message}>
+                    <SelectNative {...form.register("projectType")}>
+                      <option value="">Select…</option>
+                      {projectTypes.map((t) => (
+                        <option key={t} value={t}>
+                          {t}
+                        </option>
+                      ))}
+                    </SelectNative>
+                  </Field>
+                  <Field label="Budget / Scope" error={form.formState.errors.budget?.message}>
+                    <SelectNative {...form.register("budget")}>
+                      <option value="">Select…</option>
+                      {budgetScopes.map((t) => (
+                        <option key={t} value={t}>
+                          {t}
+                        </option>
+                      ))}
+                    </SelectNative>
+                  </Field>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {projectTypes.slice(0, 8).map((t) => (
+                    <button
+                      key={t}
+                      type="button"
+                      onClick={() => form.setValue("projectType", t, { shouldDirty: true })}
+                      className={cn(
+                        "chip-glow rounded-full border px-3 py-1 text-xs transition-[border-color,background-color,color,transform] duration-200 ease-out hover:-translate-y-0.5",
+                        projectType === t
+                          ? "border-accent bg-accent-soft text-accent"
+                          : "border-border bg-background text-muted-foreground hover:border-border-strong",
+                      )}
+                    >
+                      {t}
+                    </button>
+                  ))}
+                </div>
+                <Field label="Message" error={form.formState.errors.message?.message}>
+                  <Textarea rows={6} {...form.register("message")} />
+                </Field>
+                {status === "error" ? (
+                  <p className="text-sm text-status" role="alert">
+                    {persistError
+                      ? persistError
+                      : endpoint
+                        ? "Delivery failed — try again, or email me directly at " +
+                          (settings.email || site.email) +
+                          "."
+                        : "Could not open your mail app. Email me directly at " +
+                          (settings.email || site.email) +
+                          "."}
+                  </p>
+                ) : null}
+                <Button type="submit" size="lg" variant="warm" disabled={status === "loading"}>
+                  <AnimatePresence mode="wait" initial={false}>
+                    {status === "loading" ? (
+                      <motion.span
+                        key="loading"
+                        initial={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+                        animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                        exit={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+                        transition={{ type: "spring", duration: 0.3, bounce: 0 }}
+                        className="inline-flex items-center gap-2"
+                      >
+                        <Loader2 className="size-4 animate-spin" />
+                        Sending…
+                      </motion.span>
+                    ) : (
+                      <motion.span
+                        key="idle"
+                        initial={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+                        animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                        exit={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+                        transition={{ type: "spring", duration: 0.3, bounce: 0 }}
+                        className="inline-flex items-center gap-2"
+                      >
+                        {endpoint ? "Send Message" : "Send to inbox"}
+                        <ArrowRight />
+                      </motion.span>
                     )}
-                  >
-                    {t}
-                  </button>
-                ))}
-              </div>
-              <Field label="Message" error={form.formState.errors.message?.message}>
-                <Textarea rows={6} {...form.register("message")} />
-              </Field>
-              {status === "error" ? (
-                <p className="text-sm text-status" role="alert">
-                  {persistError
-                    ? persistError
-                    : endpoint
-                      ? "Delivery failed â€” try again, or email me directly at " +
-                        (settings.email || site.email) +
-                        "."
-                      : "Could not open your mail app. Email me directly at " +
-                        (settings.email || site.email) +
-                        "."}
-                </p>
-              ) : null}
-              <Button type="submit" size="lg" variant="warm" disabled={status === "loading"}>
-                {status === "loading"
-                  ? "Sendingâ€¦"
-                  : endpoint
-                    ? "Send Message"
-                    : "Send to inbox"}
-                <ArrowRight />
-              </Button>
-            </form>
-          )}
+                  </AnimatePresence>
+                </Button>
+              </motion.form>
+            )}
+          </AnimatePresence>
         </DepthReveal>
       </div>
     </SectionStage>
@@ -326,7 +377,7 @@ function SelectNative(props: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
     <select
       {...props}
-      className="flex h-11 w-full rounded-md border border-border bg-card px-3 text-sm text-foreground shadow-[var(--shadow-border)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="flex h-11 w-full rounded-md border border-border bg-card px-3 text-sm text-foreground shadow-[var(--shadow-border)] transition-[border-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     />
   );
 }

@@ -1,0 +1,52 @@
+{
+  "name": "Personal HQ — Apple UI / Retro colorway",
+  "status": "code-first handoff; Figma sync pending plan call limit",
+  "tokens": {
+    "color": {
+      "light": {
+        "background": "#F4EFE3",
+        "backgroundSecondary": "#EEE7D8",
+        "surface": "#F8F4E9",
+        "foreground": "#201E1A",
+        "secondaryLabel": "#5D574E",
+        "tertiaryLabel": "#82796C",
+        "separator": "#CFC5B4",
+        "accentBlue": "#174F9D",
+        "accentOrange": "#BD4326",
+        "positive": "#6C7E47"
+      },
+      "dark": {
+        "background": "#211F1B",
+        "backgroundSecondary": "#292620",
+        "surface": "#302C25",
+        "surfaceElevated": "#38332B",
+        "foreground": "#F1EADB",
+        "accentForeground": "#211F1B",
+        "secondaryLabel": "#C3B9A7",
+        "tertiaryLabel": "#9E9382",
+        "separator": "#51483C",
+        "accentBlue": "#9BBBE8",
+        "accentOrange": "#E27A58",
+        "positive": "#A5B77C"
+      }
+    },
+    "typography": {
+      "fontFamily": ["-apple-system", "BlinkMacSystemFont", "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Arial", "sans-serif"],
+      "mono": ["ui-monospace", "SF Mono", "Menlo", "Consolas", "monospace"],
+      "display": "system rounded sans, 680 weight, -0.065em tracking",
+      "body": "system sans, regular, 1.55 line height",
+      "label": "system sans, 0.72–0.8rem, medium"
+    },
+    "radius": { "control": "999px", "card": "20px", "media": "28px", "largeSurface": "26px" },
+    "spacing": { "unit": "4px", "sectionGap": "clamp(48px, 8vw, 112px)", "contentMax": "1120px" },
+    "motion": { "quick": "160ms", "fast": "240ms", "medium": "320ms", "easing": "cubic-bezier(.2,.8,.2,1)", "reduceMotion": "respect system preference" }
+  },
+  "components": [
+    { "name": "Navigation / Glass", "usage": "Persistent public-site navigation; translucent material with restrained blur." },
+    { "name": "Button / Primary", "usage": "Blue capsule for primary action; 48px minimum height." },
+    { "name": "Button / Secondary", "usage": "Quiet neutral capsule with dark-mode contrast." },
+    { "name": "Card / Content", "usage": "20px radius, neutral separator, subtle elevation." },
+    { "name": "Filter / Capsule", "usage": "Selectable category control with clear selected state." },
+    { "name": "Input / Form", "usage": "12px radius, high-contrast focus ring, neutral surface." }
+  ]
+}

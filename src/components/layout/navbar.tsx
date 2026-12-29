@@ -79,16 +79,14 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter,box-shadow] duration-300",
-        scrolled
-          ? "border-border/80 bg-background/70 shadow-[0_8px_30px_-20px_color-mix(in_oklab,var(--accent)_40%,transparent)] backdrop-blur-xl"
-          : "border-transparent bg-transparent",
+        "journal-navbar sticky top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter,box-shadow] duration-300",
+        scrolled ? "is-scrolled border-border" : "border-border/70",
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link
           to="/"
-          className="group inline-flex items-center gap-2 font-display text-sm font-semibold tracking-[0.18em] text-foreground"
+          className="journal-brand group inline-flex items-center gap-2 font-display text-sm font-semibold tracking-[0.18em] text-foreground"
           onClick={() => {
             if (pathname === "/") {
               window.scrollTo({ top: 0, behavior: "smooth" });
@@ -151,7 +149,7 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
           <Button
             size="sm"
             variant="warm"
-            className="btn-sheen hidden pl-4 pr-3.5 sm:inline-flex"
+            className="journal-nav-cta btn-sheen hidden pl-4 pr-3.5 sm:inline-flex"
             onClick={() => {
               if (navCtaHref.startsWith("#")) {
                 go("/", navCtaHref.slice(1));
@@ -200,7 +198,7 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
           <div className="mt-4 flex flex-col gap-2">
             <Button
               variant="warm"
-              className="btn-sheen"
+              className="journal-nav-cta btn-sheen"
               onClick={() => {
                 if (navCtaHref.startsWith("#")) {
                   go("/", navCtaHref.slice(1));

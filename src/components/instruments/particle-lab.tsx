@@ -66,7 +66,7 @@ export function ParticleLabPage() {
             </p>
             <h1 className="mt-2 font-display text-4xl tracking-tight">Particle Lab</h1>
             <p className="mt-3 max-w-2xl text-muted-foreground">
-              Central and pairwise gravity on a Three.js point cloud. CPU physics stays portable;
+              Central and pairwise gravity on a 2D canvas point cloud. CPU physics stays portable;
               WebGPU is detected and reported, never a hard dependency.
             </p>
           </div>
@@ -79,12 +79,12 @@ export function ParticleLabPage() {
               {gpu === "checking"
                 ? "Detecting…"
                 : gpu === "yes"
-                  ? "WebGPU available · WebGL points"
-                  : "CPU physics · WebGL points"}
+                  ? "WebGPU available · Canvas 2D points"
+                  : "CPU physics · Canvas 2D points"}
             </p>
             {gpu === "yes" ? (
               <p className="mt-1 text-[10px] text-subtle">
-                Compute path is opt-in; the point cloud renders on WebGL for reliability.
+                Compute path is opt-in; the point cloud renders on Canvas 2D for reliability.
               </p>
             ) : null}
           </div>
@@ -92,7 +92,7 @@ export function ParticleLabPage() {
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.4fr_0.6fr]">
           <div className="min-w-0 rounded-xl border border-border bg-card p-3">
-            <div className="aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#08080b]">
+            <div className="aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#0a0c10]">
               {mounted ? (
                 <Suspense
                   fallback={

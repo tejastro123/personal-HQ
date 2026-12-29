@@ -1,85 +1,9 @@
-import { Canvas, useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
-import * as THREE from "three";
+import { useEffect, useRef } from "react";
 import type { Particle, ParticleConfig } from "@/lib/particles";
 import { stepParticles } from "@/lib/particles";
 
 const MAX_COUNT = 400;
-
-function ParticlePoints({
-  particlesRef,
-  running,
-  config,
-  onFps,
-}: {
-  particlesRef: React.MutableRefObject<Particle[]>;
-  running: boolean;
-  config: ParticleConfig;
-  onFps: (n: number) => void;
-}) {
-  const pointsRef = useRef<THREE.Points>(null);
-  const geoRef = useRef<THREE.BufferGeometry>(null);
-  const positions = useMemo(() => new Float32Array(MAX_COUNT * 3), []);
-  const fpsRef = useRef({ frames: 0, last: 0 });
-
-  useFrame((state, delta) => {
-    const particles = particlesRef.current;
-    const geo = geoRef.current;
-    if (!geo || !particles.length) return;
-
-    if (running) {
-      const acc = Math.min(40, delta * 1000);
-      let steps = Math.floor(acc / 16);
-      if (steps < 1) steps = 1;
-      for (let s = 0; s < steps; s++) stepParticles(particles, config);
-    }
-
-    const n = Math.min(particles.length, MAX_COUNT);
-    for (let i = 0; i < n; i++) {
-      const p = particles[i]!;
-      positions[i * 3] = p.x * 0.55;
-      positions[i * 3 + 1] = p.y * 0.55;
-      positions[i * 3 + 2] = p.z * 0.55;
-    }
-    geo.attributes.position.needsUpdate = true;
-    if (pointsRef.current) pointsRef.current.geometry.setDrawRange(0, n);
-
-    const fps = fpsRef.current;
-    fps.frames += 1;
-    const now = state.clock.elapsedTime;
-    if (now - fps.last >= 0.5) {
-      onFps(Math.round(fps.frames / (now - fps.last)));
-      fps.frames = 0;
-      fps.last = now;
-    }
-  });
-
-  return (
-    <points ref={pointsRef}>
-      <bufferGeometry ref={geoRef}>
-        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
-      </bufferGeometry>
-      <pointsMaterial
-        size={0.18}
-        color="#6aa8ff"
-        transparent
-        opacity={0.95}
-        depthWrite={false}
-        blending={THREE.AdditiveBlending}
-        sizeAttenuation
-      />
-    </points>
-  );
-}
-
-function CentralMass() {
-  return (
-    <mesh>
-      <sphereGeometry args={[0.28, 24, 24]} />
-      <meshStandardMaterial color="#fbbf24" emissive="#b45309" emissiveIntensity={0.7} />
-    </mesh>
-  );
-}
+const BG = "#0a0c10";
 
 export default function ParticleScene({
   particlesRef,
@@ -92,24 +16,132 @@ export default function ParticleScene({
   config: ParticleConfig;
   onFps: (n: number) => void;
 }) {
-  return (
-    <Canvas
-      camera={{ position: [0, 4, 10], fov: 50 }}
-      dpr={[1, 1.75]}
-      gl={{ antialias: true, alpha: false }}
-    >
-      <color attach="background" args={["#08080b"]} />
-      <ambientLight intensity={0.4} />
-      <pointLight position={[4, 6, 4]} intensity={1.2} color="#4c8dff" />
-      <pointLight position={[-4, -2, -3]} intensity={0.4} color="#22d3ee" />
-      <CentralMass />
-      <ParticlePoints
-        particlesRef={particlesRef}
-        running={running}
-        config={config}
-        onFps={onFps}
-      />
-      <gridHelper args={[20, 20, "#1c1c22", "#14141a"]} position={[0, -3, 0]} />
-    </Canvas>
-  );
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const runningRef = useRef(running);
+  const configRef = useRef(config);
+  const fpsCbRef = useRef(onFps);
+
+  useEffect(() => {
+    runningRef.current = running;
+  }, [running]);
+  useEffect(() => {
+    configRef.current = config;
+  }, [config]);
+  useEffect(() => {
+    fpsCbRef.current = onFps;
+  }, [onFps]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let w = 0;
+    let h = 0;
+    let dpr = 1;
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      w = Math.max(1, rect.width);
+      h = Math.max(1, rect.height);
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+
+    let raf = 0;
+    let last = performance.now();
+    let frames = 0;
+    let fpsMark = last;
+
+    const frame = (now: number) => {
+      raf = requestAnimationFrame(frame);
+      const deltaMs = Math.min(40, now - last);
+      last = now;
+      const particles = particlesRef.current;
+      const cfg = configRef.current;
+
+      if (runningRef.current && particles.length) {
+        let steps = Math.floor(deltaMs / 16);
+        if (steps < 1) steps = 1;
+        for (let s = 0; s < steps; s++) stepParticles(particles, cfg);
+      }
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = BG;
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = w / 2;
+      const cy = h / 2;
+      const scale = Math.min(w, h) / 16.4;
+
+      ctx.lineWidth = 1;
+      for (let i = -4; i <= 4; i++) {
+        const sx = cx + i * 2 * scale;
+        const sy = cy + i * 2 * scale;
+        const section = i % 2 === 0;
+        ctx.strokeStyle = section ? "#20242c" : "#16191f";
+        ctx.beginPath();
+        ctx.moveTo(Math.round(sx) + 0.5, 0);
+        ctx.lineTo(Math.round(sx) + 0.5, h);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, Math.round(sy) + 0.5);
+        ctx.lineTo(w, Math.round(sy) + 0.5);
+        ctx.stroke();
+      }
+
+      const coreR = 0.28 * scale;
+      const coreGlow = ctx.createRadialGradient(cx, cy, coreR * 0.2, cx, cy, coreR * 3.2);
+      coreGlow.addColorStop(0, "rgba(217,212,200,0.5)");
+      coreGlow.addColorStop(0.4, "rgba(138,132,116,0.16)");
+      coreGlow.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = coreGlow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, coreR * 3.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#d9d4c8";
+      ctx.beginPath();
+      ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
+      ctx.fill();
+
+      const n = Math.min(particles.length, MAX_COUNT);
+      ctx.globalCompositeOperation = "lighter";
+      ctx.fillStyle = "#8fb0dd";
+      for (let i = 0; i < n; i++) {
+        const p = particles[i]!;
+        const sx = cx + p.x * 0.55 * scale;
+        const sy = cy + p.z * 0.55 * scale;
+        if (sx < -8 || sx > w + 8 || sy < -8 || sy > h + 8) continue;
+        const depth = 1 + Math.max(-0.4, Math.min(0.4, p.y * 0.08));
+        const r = 0.1 * scale * depth;
+        ctx.globalAlpha = 0.55 + Math.min(0.4, Math.abs(p.y) * 0.04);
+        ctx.beginPath();
+        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+
+      frames += 1;
+      if (now - fpsMark >= 500) {
+        fpsCbRef.current(Math.round((frames * 1000) / (now - fpsMark)));
+        frames = 0;
+        fpsMark = now;
+      }
+    };
+
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  }, [particlesRef]);
+
+  return <canvas ref={canvasRef} className="block h-full w-full" />;
 }

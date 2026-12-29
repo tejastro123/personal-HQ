@@ -1,0 +1,28 @@
+{
+  "runId": "warm-journal-2026-10-24",
+  "scope": "portfolio redesign handoff",
+  "step": "homepage art direction, foundations, variables, components, and text styles created",
+  "entities": {
+    "fileKey": "HwlMKYKdiCO2cd7yoWNVfS",
+    "sessionId": "5079a85c-196c-447a-b125-16e5188d6f45",
+    "pages": { "Homepage capture": "0:1", "Journal Design System": "5:39", "Homepage / Art Direction": "10:2" },
+    "frames": { "Homepage capture": "2:2", "Homepage hero capture": "12:2", "Foundations + Components": "5:40", "Homepage — Desktop 1440": "10:3" },
+    "collections": { "Color / Light": "VariableCollectionId:5:2", "Color / Dark": "VariableCollectionId:5:3", "Layout": "VariableCollectionId:5:4" },
+    "variables": {
+      "color/bg/page/light": "VariableID:5:5", "color/bg/surface/light": "VariableID:5:6", "color/bg/secondary/light": "VariableID:5:7",
+      "color/text/primary/light": "VariableID:5:8", "color/text/secondary/light": "VariableID:5:9", "color/border/default/light": "VariableID:5:10",
+      "color/accent/cobalt/light": "VariableID:5:11", "color/accent/vermilion/light": "VariableID:5:12", "color/status/active/light": "VariableID:5:13",
+      "color/bg/page/dark": "VariableID:5:14", "color/bg/surface/dark": "VariableID:5:15", "color/bg/secondary/dark": "VariableID:5:16",
+      "color/text/primary/dark": "VariableID:5:17", "color/text/secondary/dark": "VariableID:5:18", "color/border/default/dark": "VariableID:5:19",
+      "color/accent/cobalt/dark": "VariableID:5:20", "color/accent/vermilion/dark": "VariableID:5:21", "color/status/active/dark": "VariableID:5:22",
+      "space/1": "VariableID:5:23", "space/2": "VariableID:5:24", "space/3": "VariableID:5:25", "space/4": "VariableID:5:26",
+      "space/6": "VariableID:5:27", "space/8": "VariableID:5:28", "space/12": "VariableID:5:29", "radius/none": "VariableID:5:30",
+      "radius/sm": "VariableID:5:31", "radius/md": "VariableID:5:32", "radius/full": "VariableID:5:33", "motion/duration/quick": "VariableID:5:34",
+      "motion/duration/medium": "VariableID:5:35", "type/size/body": "VariableID:5:36", "type/size/label": "VariableID:5:37", "type/size/heading": "VariableID:5:38",
+      "family/display": "VariableID:8:3", "family/body": "VariableID:8:4", "family/label": "VariableID:8:5", "style/regular": "VariableID:8:6"
+    },
+    "components": { "Button / Primary": "5:70", "Button / Secondary": "5:72", "Card / Project index": "5:74" }
+  },
+  "textStyles": { "Display / Journal XL": "S:c4e54cd691b0851db3f06389f849cffaa854a12b,", "Body / Journal Base": "S:de814400ea9302e9e04944e347ac88d8e58ebc7d,", "Label / Journal Mono": "S:1cd9bc24e71f01148b19670f569b99698cf68c26," },
+  "completedSteps": ["file-created", "homepage-captured", "homepage-art-direction", "foundations", "variables", "components", "text-styles"]
+}

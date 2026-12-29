@@ -55,7 +55,7 @@ function BlogFigureView({ figure }: { figure: BlogFigure }) {
             <g key={s.label}>
               <polyline
                 fill="none"
-                stroke={s.label === "In-sample" ? "#fbbf24" : "#4c8dff"}
+                stroke={s.label === "In-sample" ? "#d9d4c8" : "#74a0d8"}
                 strokeWidth={2}
                 points={s.points.map((p) => `${sx(p[0])},${sy(p[1])}`).join(" ")}
               />
@@ -65,7 +65,7 @@ function BlogFigureView({ figure }: { figure: BlogFigure }) {
                   cx={sx(p[0])}
                   cy={sy(p[1])}
                   r={3}
-                  fill={s.label === "In-sample" ? "#fbbf24" : "#4c8dff"}
+                  fill={s.label === "In-sample" ? "#d9d4c8" : "#74a0d8"}
                 />
               ))}
             </g>
@@ -76,7 +76,7 @@ function BlogFigureView({ figure }: { figure: BlogFigure }) {
             <li key={s.label} className="flex items-center gap-2">
               <span
                 className="size-2.5 rounded-full"
-                style={{ backgroundColor: s.label === "In-sample" ? "#fbbf24" : "#4c8dff" }}
+                style={{ backgroundColor: s.label === "In-sample" ? "#d9d4c8" : "#74a0d8" }}
               />
               {s.label}
             </li>

@@ -30,8 +30,10 @@ function buildGraph() {
       category: p.category,
       featured: p.featured,
       degree: p.related.filter((r) => idSet.has(r)).length,
-      x: Math.cos(angle) * 180 + 200,
-      y: Math.sin(angle) * 140 + 160,
+      // Quantize the trigonometric seed so Node and Chromium hydrate with
+      // identical SVG coordinates instead of differing in the last decimals.
+      x: Math.round((Math.cos(angle) * 180 + 200) * 1000) / 1000,
+      y: Math.round((Math.sin(angle) * 140 + 160) * 1000) / 1000,
       vx: 0,
       vy: 0,
     };
@@ -227,7 +229,7 @@ export function TopologyPage() {
             <svg
               ref={svgRef}
               viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-              className="mt-3 aspect-[16/9] w-full touch-none rounded-lg bg-[#08080b]"
+              className="mt-3 aspect-[16/9] w-full touch-none rounded-sm border border-border bg-background-secondary"
               role="img"
               aria-label="Project relationship graph"
               onWheel={onWheel}
@@ -251,7 +253,7 @@ export function TopologyPage() {
                       y1={a.y}
                       x2={b.x}
                       y2={b.y}
-                      stroke={active ? "rgba(76,141,255,0.55)" : "#2a2a32"}
+                      stroke={active ? "rgba(23,79,157,0.5)" : "var(--border)"}
                       strokeWidth={active ? 1.5 : 1}
                     />
                   );
@@ -277,7 +279,7 @@ export function TopologyPage() {
                         r={active ? 11 : n.featured ? 8 : 5.5}
                         fill={fill}
                         fillOpacity={active ? 0.95 : n.featured ? 0.75 : 0.55}
-                        stroke={active ? "#fbbf24" : fill}
+                        stroke={active ? "#d9d4c8" : fill}
                         strokeWidth={active ? 2 : 1.5}
                       />
                       {(active || n.featured) && (

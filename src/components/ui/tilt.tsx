@@ -26,9 +26,7 @@ export function TiltCard({
     const rx = (0.5 - py) * intensity;
     const ry = (px - 0.5) * intensity;
     el.classList.add("is-tilting");
-    el.style.transform = `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(
-      2,
-    )}deg) translateZ(6px)`;
+    el.style.transform = `translate(${(ry * 0.6).toFixed(2)}px, ${(-rx * 0.6).toFixed(2)}px) scale(1.012)`;
     el.style.setProperty("--gx", `${(px * 100).toFixed(1)}%`);
     el.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
   }
@@ -37,7 +35,7 @@ export function TiltCard({
     const el = ref.current;
     if (!el) return;
     el.classList.remove("is-tilting");
-    el.style.transform = "perspective(1100px) rotateX(0deg) rotateY(0deg) translateZ(0)";
+    el.style.transform = "translate(0px, 0px) scale(1)";
   }
 
   return (

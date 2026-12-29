@@ -324,7 +324,7 @@ export const caseStudyNotes: Record<string, CaseStudyNotes> = {
     highlights: [
       "Rigid-body lab with gravity, restitution, drag, and throw",
       "Live parameter panel — simulation as an interface, not a video",
-      "Mobile-aware rendering (shadows off on small screens)",
+      "Mobile-aware object caps (24 on small screens)",
       "Preset scenes: earth, zero-g, magnet, pendulum + custom URL state",
       "Drag-to-throw kinematics that hand off cleanly to dynamics",
     ],
@@ -333,7 +333,7 @@ export const caseStudyNotes: Record<string, CaseStudyNotes> = {
       "Recorded trajectories for classroom replay",
       "Energy/torque telemetry overlays tied to each body",
     ],
-    stackNotes: ["Three.js", "R3F", "Rapier", "React"],
+    stackNotes: ["TypeScript", "Canvas 2D", "Physics", "React"],
   },
   "my-qucpl": {
     highlights: [

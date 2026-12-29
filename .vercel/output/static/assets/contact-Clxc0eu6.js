@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BtH0gOTJ.js";import{t}from"./contact-BGncpGQl.js";import{t as n}from"./site-shell-E9nmZ1FA.js";var r=e();function i(){return(0,r.jsx)(n,{children:(0,r.jsx)(`div`,{className:`pt-8`,children:(0,r.jsx)(t,{standalone:!0})})})}export{i as component};

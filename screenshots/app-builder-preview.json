@@ -6,31 +6,34 @@
       "height": 800,
       "status": 200,
       "title": "Tejas — Physics × AI × Software",
-      "hasCanvas": false,
-      "bodyTextLen": 6850,
-      "bodyTextHash": "30573027d244c74912cb29d8e08fc9a4dd6b3c6bb071221950e20d8254b4b949",
-      "bodyTextPrefix": "TEJAS Home Work About Skills World Playground Contact Resume Let",
+      "hasCanvas": true,
+      "bodyTextLen": 10500,
+      "bodyTextHash": "6d55a826a5b8c8091cc3689fecd032b54f494fcfd02f5c4dbabe86b6ca29820d",
+      "bodyTextPrefix": "TEJAS Home Work Instruments Systems Blog Playground Contact Resu",
       "horizontalOverflow": false,
       "consoleErrors": [],
       "pageErrors": [],
-      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+      "screenshot": "C:\\Users\\tejas\\OneDrive\\Desktop\\personal-HQ\\screenshots\\app-builder-preview.png"
     },
     "mobile": {
       "width": 390,
       "height": 844,
       "status": 200,
       "title": "Tejas — Physics × AI × Software",
-      "hasCanvas": false,
-      "bodyTextLen": 6758,
-      "bodyTextHash": "9bf384e413a032bfe499cd0f1311613c9f3b37f47a52675fe361777d067e4e91",
-      "bodyTextPrefix": "TEJAS Home Work About Skills World Playground Contact Let's Work",
+      "hasCanvas": true,
+      "bodyTextLen": 10401,
+      "bodyTextHash": "3b6185d0e8548ad6ed8df1b3d0cdaea8475d3cbf14196a09caacebc1b2eb12c7",
+      "bodyTextPrefix": "TEJAS Home Work Instruments Systems Blog Playground Contact Let'",
       "horizontalOverflow": false,
       "consoleErrors": [],
       "pageErrors": [],
-      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+      "screenshot": "C:\\Users\\tejas\\OneDrive\\Desktop\\personal-HQ\\screenshots\\app-builder-preview-mobile.png"
     }
   },
-  "brandWarnings": [],
+  "brandWarnings": [
+    "BRAND WARNING: this looks like a game/canvas app but src/lib/og/site.json is missing \"type\": \"x:game\". X uses og:type=x:game to present the unfurl as a game card — set it in C:\\Users\\tejas\\OneDrive\\Desktop\\personal-HQ\\src\\lib\\og\\site.json per C:\\Users\\tejas\\OneDrive\\Desktop\\personal-HQ\\.grok\\skills\\og\\SKILL.md. Do not invent x:type or overload twitter:card as the game signal.",
+    "BRAND WARNING: this looks like a game/canvas app but C:\\Users\\tejas\\OneDrive\\Desktop\\personal-HQ\\public\\x-banner.jpg is missing. Games need a 50:11 X feed card (1200×264 JPEG) at public/x-banner.jpg — open C:\\Users\\tejas\\OneDrive\\Desktop\\personal-HQ\\.grok\\skills\\og\\SKILL.md and finish the brand-asset pass."
+  ],
   "authWarnings": [],
-  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+  "verdictFile": "C:\\Users\\tejas\\OneDrive\\Desktop\\personal-HQ\\screenshots\\app-builder-preview.json"
 }

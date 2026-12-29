@@ -74,3 +74,255 @@ Error: aborted
   body: undefined,
   unhandled: true
 }
+Error in renderToReadableStream: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_-BqfyQosH.mjs' imported from C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_ssr\router-BgIwLYpK.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:735:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:771:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at Ie (file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/node_modules/@tailwindcss/node/dist/index.mjs:1:539)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:395:10)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:791:14) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/.vercel/output/functions/__server.func/_-BqfyQosH.mjs'
+} { componentStack: [Getter] }
+Error in renderToReadableStream: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_-BqfyQosH.mjs' imported from C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_ssr\router-BgIwLYpK.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:735:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:771:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at Ie (file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/node_modules/@tailwindcss/node/dist/index.mjs:1:539)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:395:10)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:791:14) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/.vercel/output/functions/__server.func/_-BqfyQosH.mjs'
+} { componentStack: [Getter] }
+Error in renderToReadableStream: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_-BqfyQosH.mjs' imported from C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_ssr\router-BgIwLYpK.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:735:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:771:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at Ie (file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/node_modules/@tailwindcss/node/dist/index.mjs:1:539)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:395:10)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:791:14) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/.vercel/output/functions/__server.func/_-BqfyQosH.mjs'
+} { componentStack: [Getter] }
+Error in renderToReadableStream: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_-BqfyQosH.mjs' imported from C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_ssr\router-BgIwLYpK.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:735:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:771:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at Ie (file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/node_modules/@tailwindcss/node/dist/index.mjs:1:539)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:395:10)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:791:14) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/.vercel/output/functions/__server.func/_-BqfyQosH.mjs'
+} { componentStack: [Getter] }
+Error in renderToReadableStream: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_-BqfyQosH.mjs' imported from C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_ssr\router-BgIwLYpK.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:735:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:771:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at Ie (file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/node_modules/@tailwindcss/node/dist/index.mjs:1:539)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:395:10)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:791:14) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/.vercel/output/functions/__server.func/_-BqfyQosH.mjs'
+} { componentStack: [Getter] }
+Error in renderToReadableStream: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_-BqfyQosH.mjs' imported from C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_ssr\router-BgIwLYpK.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:735:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:771:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at Ie (file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/node_modules/@tailwindcss/node/dist/index.mjs:1:539)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:395:10)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:791:14) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/.vercel/output/functions/__server.func/_-BqfyQosH.mjs'
+} { componentStack: [Getter] }
+Error in renderToReadableStream: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_-BqfyQosH.mjs' imported from C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_ssr\router-BgIwLYpK.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:735:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:771:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at Ie (file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/node_modules/@tailwindcss/node/dist/index.mjs:1:539)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:395:10)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:791:14) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/.vercel/output/functions/__server.func/_-BqfyQosH.mjs'
+} { componentStack: [Getter] }
+Error in renderToReadableStream: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_-BqfyQosH.mjs' imported from C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_ssr\router-BgIwLYpK.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:735:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:771:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at Ie (file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/node_modules/@tailwindcss/node/dist/index.mjs:1:539)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:395:10)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:791:14) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/.vercel/output/functions/__server.func/_-BqfyQosH.mjs'
+} { componentStack: [Getter] }
+Error in renderToReadableStream: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_-BqfyQosH.mjs' imported from C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_ssr\router-BgIwLYpK.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:735:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:771:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at Ie (file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/node_modules/@tailwindcss/node/dist/index.mjs:1:539)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:395:10)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:791:14) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/.vercel/output/functions/__server.func/_-BqfyQosH.mjs'
+} { componentStack: [Getter] }
+Error in renderToReadableStream: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_-BqfyQosH.mjs' imported from C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_ssr\router-BgIwLYpK.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:735:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:771:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at Ie (file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/node_modules/@tailwindcss/node/dist/index.mjs:1:539)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:395:10)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:791:14) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/.vercel/output/functions/__server.func/_-BqfyQosH.mjs'
+} { componentStack: [Getter] }
+Error in renderToReadableStream: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_-BqfyQosH.mjs' imported from C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_ssr\router-BgIwLYpK.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:735:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:771:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at Ie (file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/node_modules/@tailwindcss/node/dist/index.mjs:1:539)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:395:10)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:791:14) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/.vercel/output/functions/__server.func/_-BqfyQosH.mjs'
+} { componentStack: [Getter] }
+Error in renderToReadableStream: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_-BqfyQosH.mjs' imported from C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_ssr\router-BgIwLYpK.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:735:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:771:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at Ie (file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/node_modules/@tailwindcss/node/dist/index.mjs:1:539)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:395:10)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:791:14) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/.vercel/output/functions/__server.func/_-BqfyQosH.mjs'
+} { componentStack: [Getter] }
+Error in renderToReadableStream: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_-BqfyQosH.mjs' imported from C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_ssr\router-BgIwLYpK.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:735:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:771:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at Ie (file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/node_modules/@tailwindcss/node/dist/index.mjs:1:539)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:395:10)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:791:14) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/.vercel/output/functions/__server.func/_-BqfyQosH.mjs'
+} { componentStack: [Getter] }
+Error in renderToReadableStream: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_-BqfyQosH.mjs' imported from C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_ssr\router-BgIwLYpK.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:735:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:771:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at Ie (file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/node_modules/@tailwindcss/node/dist/index.mjs:1:539)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:395:10)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:791:14) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/.vercel/output/functions/__server.func/_-BqfyQosH.mjs'
+} { componentStack: [Getter] }
+Error in renderToReadableStream: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_-BqfyQosH.mjs' imported from C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_ssr\router-BgIwLYpK.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:735:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:771:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at Ie (file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/node_modules/@tailwindcss/node/dist/index.mjs:1:539)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:395:10)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:791:14) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/.vercel/output/functions/__server.func/_-BqfyQosH.mjs'
+} { componentStack: [Getter] }
+Error in renderToReadableStream: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_-BqfyQosH.mjs' imported from C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_ssr\router-BgIwLYpK.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:735:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:771:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at Ie (file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/node_modules/@tailwindcss/node/dist/index.mjs:1:539)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:395:10)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:791:14) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/.vercel/output/functions/__server.func/_-BqfyQosH.mjs'
+} { componentStack: [Getter] }
+Error in renderToReadableStream: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_-BqfyQosH.mjs' imported from C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_ssr\router-BgIwLYpK.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:735:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:771:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at Ie (file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/node_modules/@tailwindcss/node/dist/index.mjs:1:539)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:395:10)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:791:14) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/.vercel/output/functions/__server.func/_-BqfyQosH.mjs'
+} { componentStack: [Getter] }
+Error in renderToReadableStream: Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_-BqfyQosH.mjs' imported from C:\Users\tejas\OneDrive\Desktop\personal-HQ\.vercel\output\functions\__server.func\_ssr\router-BgIwLYpK.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:274:11)
+    at moduleResolve (node:internal/modules/esm/resolve:864:10)
+    at defaultResolve (node:internal/modules/esm/resolve:990:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:735:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:771:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at Ie (file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/node_modules/@tailwindcss/node/dist/index.mjs:1:539)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:395:10)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:791:14) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/tejas/OneDrive/Desktop/personal-HQ/.vercel/output/functions/__server.func/_-BqfyQosH.mjs'
+} { componentStack: [Getter] }

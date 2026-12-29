@@ -96,7 +96,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   if (isPending || access.status === "pending") {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-background">
+      <div className="admin-root flex min-h-dvh items-center justify-center bg-background">
         <span className="mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
           Verifying operator access…
         </span>
@@ -107,7 +107,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   if (access.status === "denied") {
     const currentEmail = user?.primaryEmail ?? null;
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-background px-4">
+      <div className="admin-root flex min-h-dvh items-center justify-center bg-background px-4">
         <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8 text-center">
           <ShieldCheck className="mx-auto size-8 text-accent" />
           <h1 className="mt-4 font-display text-2xl tracking-tight">Access denied</h1>
@@ -166,7 +166,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="min-h-dvh bg-background text-foreground">
+    <div className="admin-root min-h-dvh bg-background text-foreground">
       <AdminPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
       <div className="mx-auto flex min-h-dvh max-w-7xl">
         <aside className="hidden w-60 shrink-0 border-r border-border lg:block">

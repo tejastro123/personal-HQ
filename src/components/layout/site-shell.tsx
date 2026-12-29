@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { CommandPalette } from "@/components/command-palette";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
+import { ScrollToTop } from "@/components/layout/scroll-to-top";
 
 export function SiteShell({
   children,
@@ -17,6 +18,7 @@ export function SiteShell({
       <CommandPalette open={searchOpen} onOpenChange={setSearchOpen} />
       {children}
       {footer ? <Footer /> : null}
+      <ScrollToTop />
     </div>
   );
 }

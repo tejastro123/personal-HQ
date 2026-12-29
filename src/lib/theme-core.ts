@@ -16,14 +16,14 @@ export function applyTheme(theme: Theme) {
 }
 
 export function getStoredTheme(): Theme {
-  if (typeof window === "undefined") return "dark";
+  if (typeof window === "undefined") return "light";
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored === "light" || stored === "dark") return stored;
   } catch {
     /* ignore */
   }
-  return "dark";
+  return "light";
 }
 
 export function persistTheme(theme: Theme) {

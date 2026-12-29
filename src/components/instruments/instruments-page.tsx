@@ -26,7 +26,7 @@ const INSTRUMENTS = [
     to: "/instruments/particles",
     title: "Particle Lab",
     blurb:
-      "Central and pairwise gravity on a Three.js point cloud. CPU physics, WebGPU detection, additive glow.",
+      "Central and pairwise gravity on a 2D canvas point cloud. CPU physics, WebGPU detection, additive glow.",
     icon: Sparkles,
     tag: "Compute",
   },

@@ -63,7 +63,7 @@ export const timeline = [
     title: "Quantum, agents & this studio",
     description:
       "Quantum program tooling (QUICKIDE / QuCPL), agentic RAG pipelines, F1 race analytics, and this personal-HQ portfolio — research-shaped products that ship.",
-    technologies: ["Quantum", "TypeScript", "Agents", "Three.js"],
+    technologies: ["Quantum", "TypeScript", "Agents", "Canvas 2D"],
     projects: ["QUICKIDE", "Agentic-RAG-PROD", "personal-HQ"],
   },
   {

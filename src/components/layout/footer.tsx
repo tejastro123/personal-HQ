@@ -46,7 +46,7 @@ export function Footer() {
   ].filter(Boolean) as { id: string; label: string; href: string }[];
   const socials = fromSettings.length ? fromSettings : getSocialLinks();
   return (
-    <footer className="relative overflow-hidden border-t border-border bg-background-secondary">
+    <footer className="journal-footer relative overflow-hidden border-t border-border bg-background-secondary">
       <div className="footer-orb footer-orb-a pointer-events-none absolute -left-20 top-0 size-72 rounded-full bg-accent/10 blur-3xl" aria-hidden />
       <div className="footer-orb footer-orb-b pointer-events-none absolute -right-16 bottom-0 size-64 rounded-full bg-accent-2/8 blur-3xl" aria-hidden />
       <div className="footer-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden />

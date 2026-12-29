@@ -60,17 +60,17 @@ function LoginPage() {
 
   if (isPending) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-background text-muted-foreground">
+      <div className="admin-root flex min-h-dvh items-center justify-center bg-background text-muted-foreground">
         <span className="mono text-xs uppercase tracking-[0.2em]">Resolving session…</span>
       </div>
     );
   }
 
   return (
-    <div className="relative min-h-dvh overflow-hidden bg-background">
+    <div className="admin-root relative min-h-dvh overflow-hidden bg-background">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.08),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(167,139,250,0.08),transparent_50%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(158,195,221,0.08),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(116,160,216,0.08),transparent_50%)]"
       />
       <div className="relative mx-auto flex min-h-dvh max-w-md flex-col justify-center px-4 py-12">
         <a

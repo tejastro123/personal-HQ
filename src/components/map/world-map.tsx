@@ -331,7 +331,7 @@ export function WorldMap() {
 
   return (
     <SectionStage id="world" variant="cool">
-      <DepthReveal rotate={5}>
+      <DepthReveal>
         <div className="section-heading-hud flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             eyebrow="Where my ideas live."

@@ -280,11 +280,11 @@ export function SystemsPage() {
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
             <li>
               Platform contract: TanStack Start + Vite + React 19 + Tailwind 4 + Motion + D3 +
-              Three.js. Auth and database stay off — projects are static data.
+              Canvas 2D. Auth and database stay off — projects are static data.
             </li>
             <li>
-              Playground uses Rapier rigid bodies; instruments use pure TS/canvas/Three so they
-              stay testable without GPU.
+              Playground runs a hand-rolled 2D physics engine; instruments use pure TS/canvas so
+              they stay testable without GPU.
             </li>
             <li>
               GitHub snapshot is build-time only —{" "}

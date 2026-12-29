@@ -8,9 +8,9 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { ThemeProvider } from "@/lib/theme";
 import { site } from "@/data/site";
+import { useEffect } from "react";
 import appCss from "../styles.css?url";
 
-const THEME_BOOT = `(function(){try{var t=localStorage.getItem("tejas-theme");var d=t?t==="dark":true;var r=document.documentElement;r.classList.toggle("dark",d);r.classList.toggle("light",!d);r.style.colorScheme=d?"dark":"light";}catch(e){document.documentElement.classList.add("dark");}})();`;
 
 export const Route = createRootRoute({
   head: () => ({
@@ -19,7 +19,7 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: site.title },
       { name: "description", content: site.description },
-      { name: "theme-color", content: "#050505" },
+      { name: "theme-color", content: "#f5f5f7" },
       { name: "author", content: site.name },
     ],
     links: [
@@ -27,12 +27,6 @@ export const Route = createRootRoute({
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap",
-      },
       { rel: "sitemap", type: "application/xml", href: "/sitemap.xml" },
     ],
   }),
@@ -40,13 +34,21 @@ export const Route = createRootRoute({
 });
 
 function RootDocument() {
+  useEffect(() => {
+    if (!window.location.hash.includes("figmacapture=")) return;
+    const script = document.createElement("script");
+    script.src = "https://mcp.figma.com/mcp/html-to-design/capture.js";
+    script.async = true;
+    document.head.appendChild(script);
+    return () => script.remove();
+  }, []);
+
   return (
-    <html lang="en" className="dark antialiased" suppressHydrationWarning>
+    <html lang="en" className="light antialiased" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body className="min-h-dvh bg-background font-sans text-foreground">
-        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
         <PreviewHostBridge />
         <AuthProvider>
           <ThemeProvider>

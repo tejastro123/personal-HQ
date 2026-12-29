@@ -50,8 +50,8 @@ export const PARTICLE_PRESETS: {
       count: 80,
       mode: "pairwise",
       gravity: 12,
-      soft: 0.6,
-      damping: 0.001,
+      soft: 5,
+      damping: 0.0005,
       dt: 0.016,
       pairwiseCap: 80,
     },
@@ -65,7 +65,7 @@ export const PARTICLE_PRESETS: {
       mode: "central",
       gravity: 25,
       soft: 0.8,
-      damping: 0.002,
+      damping: 0.0002,
       dt: 0.016,
       pairwiseCap: 0,
     },
@@ -78,7 +78,10 @@ export function spawnParticles(config: ParticleConfig): Particle[] {
   for (let i = 0; i < n; i++) {
     const angle = (i / n) * Math.PI * 2 + Math.random() * 0.2;
     const radius = 4 + Math.random() * 10;
-    const speed = Math.sqrt((config.gravity * 20) / Math.max(radius, 0.5)) * 0.55;
+    // Near-circular orbital speed for a = g / r² — scaled to 0.6 so clusters
+    // stay bound under pairwise gravity and orbits precess inward gently
+    // instead of flying off on escape trajectories.
+    const speed = Math.sqrt(config.gravity / Math.max(radius, 0.5)) * 0.6 * (0.92 + Math.random() * 0.13);
     particles.push({
       x: Math.cos(angle) * radius,
       y: (Math.random() - 0.5) * 2,
@@ -109,10 +112,11 @@ export function stepParticles(particles: Particle[], config: ParticleConfig) {
       p.vx *= damp;
       p.vy *= damp;
       p.vz *= damp;
-      p.x += p.vx * dt * 60;
-      p.y += p.vy * dt * 60;
-      p.z += p.vz * dt * 60;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.z += p.vz * dt;
     }
+    confine(particles);
     return;
   }
 
@@ -139,9 +143,35 @@ export function stepParticles(particles: Particle[], config: ParticleConfig) {
     p.vx = (p.vx + ax * dt) * damp;
     p.vy = (p.vy + ay * dt) * damp;
     p.vz = (p.vz + az * dt) * damp;
-    p.x += p.vx * dt * 60;
-    p.y += p.vy * dt * 60;
-    p.z += p.vz * dt * 60;
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.z += p.vz * dt;
+  }
+  confine(particles);
+}
+
+/**
+ * Containment field at the view edge: keeps the lab readable indefinitely —
+ * close-encounter ejections and runaway resonances bounce back off an
+ * inelastic cylindrical wall instead of drifting out of frame forever.
+ */
+const BOUND_R = 14;
+
+function confine(particles: Particle[]) {
+  for (let i = 0; i < particles.length; i++) {
+    const p = particles[i]!;
+    const r2 = p.x * p.x + p.z * p.z;
+    if (r2 <= BOUND_R * BOUND_R) continue;
+    const r = Math.sqrt(r2);
+    const nx = p.x / r;
+    const nz = p.z / r;
+    p.x = nx * BOUND_R;
+    p.z = nz * BOUND_R;
+    const vr = p.vx * nx + p.vz * nz;
+    if (vr > 0) {
+      p.vx -= 1.5 * vr * nx;
+      p.vz -= 1.5 * vr * nz;
+    }
   }
 }
 

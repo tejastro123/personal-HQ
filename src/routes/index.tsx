@@ -3,9 +3,12 @@ import { lazy, Suspense, useEffect } from "react";
 import { About } from "@/components/home/about";
 import { Contact } from "@/components/home/contact";
 import { Cta } from "@/components/home/cta";
+import { Features } from "@/components/home/features";
 import { Hero } from "@/components/home/hero";
+import { Pricing } from "@/components/home/pricing";
 import { Projects } from "@/components/home/projects";
 import { Skills } from "@/components/home/skills";
+import { Testimonials } from "@/components/home/testimonials";
 import { Timeline } from "@/components/home/timeline";
 import { SiteShell } from "@/components/layout/site-shell";
 import { site } from "@/data/site";
@@ -42,6 +45,7 @@ function Home() {
       />
       <Hero />
       <Projects />
+      <Features />
       <Suspense
         fallback={
           <section id="world" className="scroll-mt-24 border-t border-border py-28">
@@ -56,6 +60,8 @@ function Home() {
       <About />
       <Skills />
       <Timeline />
+      <Testimonials />
+      <Pricing />
       <Cta />
       <Contact />
     </SiteShell>

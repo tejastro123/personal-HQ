@@ -12,10 +12,10 @@ var install_page_default = "<!DOCTYPE html>\n<html lang=\"en\" class=\"device-de
 //#endregion
 //#region \0virtual:grok-og-identity
 var grokOgIdentity = { "site": {
-	"title": "Tejas — Physics × AI × Software",
-	"description": "Personal portfolio of Tejas — space & rocketry enthusiast, software developer, and BITS Pilani Hyderabad student exploring quantum computing, AI, data science, and building real systems.",
+	"title": "Tejas â€” Physics Ã— AI Ã— Software",
+	"description": "Personal portfolio of Tejas â€” space & rocketry enthusiast, software developer, and BITS Pilani Hyderabad student exploring quantum computing, AI, data science, and building real systems.",
 	"card": "custom",
-	"color": "4C8DFF",
+	"color": "74A0D8",
 	"image": "/og.jpg"
 } };
 //#endregion

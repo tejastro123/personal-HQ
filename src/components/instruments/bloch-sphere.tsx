@@ -27,15 +27,15 @@ function drawSphere(
 
   // outer glow
   const glow = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 1.35);
-  glow.addColorStop(0, "rgba(76,141,255,0.12)");
-  glow.addColorStop(1, "rgba(76,141,255,0)");
+  glow.addColorStop(0, "rgba(116,160,216,0.12)");
+  glow.addColorStop(1, "rgba(116,160,216,0)");
   ctx.fillStyle = glow;
   ctx.beginPath();
   ctx.arc(cx, cy, R * 1.35, 0, Math.PI * 2);
   ctx.fill();
 
   // sphere outline
-  ctx.strokeStyle = "rgba(76,141,255,0.45)";
+  ctx.strokeStyle = "rgba(116,160,216,0.45)";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.arc(cx, cy, R, 0, Math.PI * 2);
@@ -43,13 +43,13 @@ function drawSphere(
 
   // equator (ellipse under pitch)
   const pitch = 0.45;
-  ctx.strokeStyle = "rgba(34,211,238,0.35)";
+  ctx.strokeStyle = "rgba(158,195,221,0.35)";
   ctx.beginPath();
   ctx.ellipse(cx, cy, R, R * Math.sin(pitch), 0, 0, Math.PI * 2);
   ctx.stroke();
 
   // meridian
-  ctx.strokeStyle = "rgba(251,191,36,0.28)";
+  ctx.strokeStyle = "rgba(217,212,200,0.28)";
   ctx.beginPath();
   ctx.ellipse(cx, cy, R * Math.sin(yaw) * 0.35 + R * 0.08, R, 0, 0, Math.PI * 2);
   ctx.stroke();
@@ -89,8 +89,8 @@ function drawSphere(
   const tip = projectBloch(vector, cx, cy, R, yaw, pitch);
   const origin = { x: cx, y: cy };
   const grad = ctx.createLinearGradient(origin.x, origin.y, tip.x, tip.y);
-  grad.addColorStop(0, "rgba(76,141,255,0.2)");
-  grad.addColorStop(1, "#4c8dff");
+  grad.addColorStop(0, "rgba(116,160,216,0.2)");
+  grad.addColorStop(1, "#74a0d8");
   ctx.strokeStyle = grad;
   ctx.lineWidth = 2.5;
   ctx.beginPath();
@@ -98,7 +98,7 @@ function drawSphere(
   ctx.lineTo(tip.x, tip.y);
   ctx.stroke();
 
-  ctx.fillStyle = "#fbbf24";
+  ctx.fillStyle = "#d9d4c8";
   ctx.beginPath();
   ctx.arc(tip.x, tip.y, 5, 0, Math.PI * 2);
   ctx.fill();
@@ -110,7 +110,7 @@ function drawSphere(
     10,
     size - 12,
   );
-  ctx.fillStyle = vector.purity > 0.95 ? "#4ade80" : "#fbbf24";
+  ctx.fillStyle = vector.purity > 0.95 ? "#6fbf9b" : "#d9d4c8";
   ctx.fillText(
     vector.purity > 0.95 ? "pure (Bloch surface)" : `mixed · purity ${vector.purity.toFixed(2)}`,
     10,
@@ -141,7 +141,7 @@ export function BlochSphere({ state }: { state: Complex[] }) {
   }, [state]);
 
   return (
-    <div className="relative flex justify-center rounded-lg border border-border bg-[#08080b]/60 p-2">
+    <div className="relative flex justify-center rounded-lg border border-border bg-[#0a0c10]/60 p-2">
       <canvas
         ref={canvasRef}
         data-testid="bloch-sphere"

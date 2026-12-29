@@ -48,7 +48,7 @@ export function Projects({ archive = false }: { archive?: boolean }) {
 
   return (
     <SectionStage id="work">
-      <DepthReveal rotate={5}>
+      <DepthReveal>
         <div className="section-heading-hud">
           <SectionHeading
             eyebrow={archive ? "Archive" : "Selected Work"}
@@ -138,7 +138,7 @@ function CaseStudyCard({ project }: { project: Project }) {
       <Link
         to="/projects/$id"
         params={{ id: project.id }}
-        className="group card-featured frame-panel flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-transform duration-300"
+        className="group reveal-surface card-featured frame-panel flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card"
       >
       <div className="relative overflow-hidden">
         <ProjectVisual
@@ -192,7 +192,7 @@ export function ProjectCard({
         to="/projects/$id"
         params={{ id: project.id }}
         className={cn(
-          "group frame-panel relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-[transform,box-shadow,border-color] duration-300 ease-out",
+          "group reveal-surface frame-panel relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card",
           flagship
             ? "card-featured"
             : "shadow-[var(--shadow-border)] hover:shadow-[var(--shadow-border-hover)]",
@@ -259,4 +259,3 @@ export function ProjectCard({
     </TiltCard>
   );
 }
-

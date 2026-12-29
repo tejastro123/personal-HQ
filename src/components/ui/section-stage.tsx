@@ -1,5 +1,5 @@
 import { useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
+import type { ReactNode, HTMLAttributes } from "react";
 import { FloatingOrbs } from "@/components/ui/depth";
 import { cn } from "@/lib/utils";
 
@@ -37,6 +37,7 @@ export function SectionStage({
   beams = true,
   grid = true,
   pad = true,
+  ...rest
 }: {
   children: ReactNode;
   className?: string;
@@ -47,10 +48,11 @@ export function SectionStage({
   beams?: boolean;
   grid?: boolean;
   pad?: boolean;
-}) {
+} & Omit<HTMLAttributes<HTMLElement>, "children" | "className" | "id">) {
   return (
     <section
       id={id}
+      {...rest}
       className={cn(
         "section-stage relative isolate scroll-mt-24 overflow-hidden border-t border-border",
         pad && "py-20 sm:py-28",

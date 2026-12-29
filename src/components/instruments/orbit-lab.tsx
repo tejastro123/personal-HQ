@@ -114,7 +114,7 @@ export function OrbitLabPage() {
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.3fr_0.7fr]">
           <div className="min-w-0 rounded-xl border border-border bg-card p-3">
-            <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-[#08080b]">
+            <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-[#0a0c10]">
               <div
                 className="absolute left-1/2 top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-warm"
                 title="Primary mass"
@@ -131,7 +131,7 @@ export function OrbitLabPage() {
                 />
               ))}
               <span
-                className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground shadow-[0_0_12px_rgba(76,141,255,0.8)]"
+                className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground shadow-[0_0_12px_rgba(116,160,216,0.8)]"
                 style={{ left: `${toPx(readout.x)}%`, top: `${toPx(readout.y)}%` }}
               />
             </div>

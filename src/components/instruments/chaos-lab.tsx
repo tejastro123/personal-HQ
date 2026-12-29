@@ -51,11 +51,11 @@ export function ChaosLabPage() {
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = "#08080b";
+      ctx.fillStyle = "#0a0c10";
       ctx.fillRect(0, 0, w, h);
 
       // grid
-      ctx.strokeStyle = "#1c1c22";
+      ctx.strokeStyle = "#20242c";
       ctx.lineWidth = 1;
       for (let i = 0; i <= 4; i++) {
         const y = (h * i) / 4;
@@ -72,13 +72,13 @@ export function ChaosLabPage() {
         const px = ((s.r - rMin) / (rMax - rMin)) * w;
         const py = h - s.x * h;
         const alpha = 0.15 + 0.55 * Math.min(1, s.x);
-        ctx.fillStyle = `rgba(76, 141, 255, ${alpha})`;
+        ctx.fillStyle = `rgba(116, 160, 216, ${alpha})`;
         ctx.fillRect(px, py, 1, 1);
       }
 
       // current r marker
       const mx = ((r - rMin) / (rMax - rMin)) * w;
-      ctx.strokeStyle = "#fbbf24";
+      ctx.strokeStyle = "#d9d4c8";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(mx, 0);
@@ -110,7 +110,7 @@ export function ChaosLabPage() {
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = "#08080b";
+      ctx.fillStyle = "#0a0c10";
       ctx.fillRect(0, 0, w, h);
 
       const pad = 28;
@@ -118,14 +118,14 @@ export function ChaosLabPage() {
       const plotY = (v: number) => h - pad - v * (h - pad * 2);
 
       // diagonal
-      ctx.strokeStyle = "#2a2a32";
+      ctx.strokeStyle = "#2a2f38";
       ctx.beginPath();
       ctx.moveTo(plot(0), plotY(0));
       ctx.lineTo(plot(1), plotY(1));
       ctx.stroke();
 
       // f(x) = r x (1-x)
-      ctx.strokeStyle = "#4c8dff";
+      ctx.strokeStyle = "#74a0d8";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       for (let i = 0; i <= 120; i++) {
@@ -140,7 +140,7 @@ export function ChaosLabPage() {
 
       // cobweb
       let x = x0;
-      ctx.strokeStyle = "rgba(251, 191, 36, 0.75)";
+      ctx.strokeStyle = "rgba(217, 212, 200, 0.75)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(plot(x), plotY(0));
@@ -155,7 +155,7 @@ export function ChaosLabPage() {
 
       // orbit points
       const orbit = logisticOrbit(r, x0, 40, 20);
-      ctx.fillStyle = "#22d3ee";
+      ctx.fillStyle = "#9ec3dd";
       for (const o of orbit) {
         if (o <= 0 || o >= 1) continue;
         ctx.beginPath();
@@ -223,7 +223,7 @@ export function ChaosLabPage() {
       }
 
       // Full clear each frame — a fade fill would ghost the axis labels.
-      ctx.fillStyle = "#08080b";
+      ctx.fillStyle = "#0a0c10";
       ctx.fillRect(0, 0, w, h);
 
       const trail = trailRef.current;
@@ -247,7 +247,7 @@ export function ChaosLabPage() {
       if (head) {
         const px = (v: number) => (v + 30) * (w / 60);
         const py = (v: number) => h - (v / 50) * h;
-        ctx.fillStyle = "#fbbf24";
+        ctx.fillStyle = "#d9d4c8";
         ctx.beginPath();
         ctx.arc(px(head.x), py(head.z), 3, 0, Math.PI * 2);
         ctx.fill();
@@ -316,7 +316,7 @@ export function ChaosLabPage() {
           <div className="min-w-0 rounded-xl border border-border bg-card p-3">
             {view === "bifurcation" ? (
               <>
-                <div className="relative w-full overflow-hidden rounded-lg bg-[#08080b]">
+                <div className="relative w-full overflow-hidden rounded-lg bg-[#0a0c10]">
                   <canvas
                     ref={bifCanvasRef}
                     data-testid="chaos-bifurcation"
@@ -333,7 +333,7 @@ export function ChaosLabPage() {
 
             {view === "logistic" ? (
               <>
-                <div className="relative w-full overflow-hidden rounded-lg bg-[#08080b]">
+                <div className="relative w-full overflow-hidden rounded-lg bg-[#0a0c10]">
                   <canvas
                     ref={logisticCanvasRef}
                     data-testid="chaos-logistic"
@@ -350,7 +350,7 @@ export function ChaosLabPage() {
 
             {view === "lorenz" ? (
               <>
-                <div className="relative w-full overflow-hidden rounded-lg bg-[#08080b]">
+                <div className="relative w-full overflow-hidden rounded-lg bg-[#0a0c10]">
                   <canvas
                     ref={lorenzCanvasRef}
                     data-testid="chaos-lorenz"

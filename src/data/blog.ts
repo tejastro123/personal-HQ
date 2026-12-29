@@ -125,8 +125,8 @@ export const posts: BlogPost[] = [
     body: [
       "Most portfolios feel like disconnected demos glued together. personal-HQ is intentionally one design system: SaaS-style conversion structure, editorial portfolio voice, interactive data (world map), and an experimental playground.",
       "Architecture rule that mattered most: projects are data, not components. The same project object feeds the grid, the archive, the detail page, search, and the choropleth map. If it is not in src/data/projects.ts, it does not exist.",
-      "The physics playground (Three.js + Rapier) is not decoration. It is a lab bench — gravity, restitution, drag, throw — and a reminder that simulation is a first-class way of thinking.",
-      "Stack note: this workspace runs on TanStack Start + Vite because that is the platform contract. The product goals (React, TypeScript, Tailwind, Motion, D3, Three.js) are what matter for the work itself.",
+      "The physics playground (a hand-rolled 2D canvas engine) is not decoration. It is a lab bench — gravity, restitution, drag, throw — and a reminder that simulation is a first-class way of thinking.",
+      "Stack note: this workspace runs on TanStack Start + Vite because that is the platform contract. The product goals (React, TypeScript, Tailwind, Motion, D3, Canvas 2D) are what matter for the work itself.",
       "Source: https://github.com/tejastro123/personal-HQ",
     ],
     figures: [

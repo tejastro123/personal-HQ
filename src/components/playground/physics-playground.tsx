@@ -1,27 +1,6 @@
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Grid, OrbitControls } from "@react-three/drei";
-import { Physics, RigidBody, type RapierRigidBody } from "@react-three/rapier";
-import { RigidBodyType } from "@dimforge/rapier3d-compat";
 import { Link } from "@tanstack/react-router";
-import {
-  Box,
-  Circle,
-  Cylinder,
-  Pause,
-  Play,
-  RotateCcw,
-  Trash2,
-} from "lucide-react";
-import {
-  Suspense,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
-import * as THREE from "three";
+import { Box, Circle, Cylinder, Pause, Play, RotateCcw, Trash2 } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { site } from "@/data/site";
@@ -39,7 +18,19 @@ type Shape = "sphere" | "box" | "cylinder" | "capsule";
 type BodySpec = {
   id: number;
   shape: Shape;
-  position: [number, number, number];
+  x: number;
+  y: number;
+};
+
+type SimBody = {
+  sid: number;
+  shape: Shape;
+  r: number;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  kin: boolean;
 };
 
 type PresetId = "earth" | "zero-g" | "magnet" | "pendulum" | "custom";
@@ -81,6 +72,25 @@ const PRESETS: Record<
 };
 
 const PRESET_ORDER: PresetId[] = ["earth", "zero-g", "magnet", "pendulum"];
+
+const WORLD_H = 14;
+const FLOOR_PAD = 56;
+const TOP_PAD = 24;
+const FIXED_DT = 1 / 120;
+
+const SHAPE_R: Record<Shape, number> = {
+  sphere: 0.45,
+  box: 0.4,
+  cylinder: 0.45,
+  capsule: 0.63,
+};
+
+const SHAPE_FILL: Record<Shape, [string, string]> = {
+  sphere: ["#93b6e0", "#5c86bb"],
+  box: ["#e4e4e7", "#a6a6ae"],
+  cylinder: ["#c0d6ee", "#8cb0d4"],
+  capsule: ["#f7f7f8", "#c6c6cd"],
+};
 
 function readPresetFromUrl(): PresetId {
   if (typeof window === "undefined") return "earth";
@@ -124,12 +134,30 @@ function randomBody(shape: Shape): BodySpec {
   return {
     id: nextId++,
     shape,
-    position: [
-      (Math.random() - 0.5) * 4,
-      3.5 + Math.random() * 2.5,
-      (Math.random() - 0.5) * 4,
-    ],
+    x: (Math.random() - 0.5) * 6,
+    y: 9 + Math.random() * 3.5,
   };
+}
+
+function roundRectPath(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  radius: number,
+) {
+  const r = Math.min(radius, w / 2, h / 2);
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
 }
 
 export default function PhysicsPlayground() {
@@ -160,7 +188,6 @@ export default function PhysicsPlayground() {
     randomBody("cylinder"),
   ]);
   const [fps, setFps] = useState(0);
-  const [dragging, setDragging] = useState(false);
   const [journalOpen, setJournalOpen] = useState(false);
   const [experiments, setExperiments] = useState<SavedExperiment[]>([]);
   const samplesRef = useRef<ExperimentSample[]>([]);
@@ -168,14 +195,48 @@ export default function PhysicsPlayground() {
   const isMobile = useIsMobile();
   const cap = isMobile ? 24 : 48;
 
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const simRef = useRef<SimBody[]>([]);
+  const gravityRef = useRef(gravity);
+  const restitutionRef = useRef(restitution);
+  const pausedRef = useRef(paused);
+
+  useEffect(() => {
+    gravityRef.current = gravity;
+  }, [gravity]);
+  useEffect(() => {
+    restitutionRef.current = restitution;
+  }, [restitution]);
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
+
   useEffect(() => {
     setExperiments(loadExperiments());
   }, []);
 
   useEffect(() => {
+    const prev = new Map(simRef.current.map((b) => [b.sid, b]));
+    simRef.current = bodies.map((spec) => {
+      const old = prev.get(spec.id);
+      if (old && old.shape === spec.shape) return old;
+      return {
+        sid: spec.id,
+        shape: spec.shape,
+        r: SHAPE_R[spec.shape],
+        x: spec.x,
+        y: spec.y,
+        vx: (Math.random() - 0.5) * 1.5,
+        vy: 0,
+        kin: false,
+      };
+    });
+  }, [bodies]);
+
+  useEffect(() => {
     if (!startedAtRef.current) startedAtRef.current = performance.now();
     const id = window.setInterval(() => {
-      if (paused) return;
+      if (pausedRef.current) return;
       samplesRef.current.push({
         tMs: Math.round(performance.now() - startedAtRef.current),
         objects: bodies.length,
@@ -239,12 +300,358 @@ export default function PhysicsPlayground() {
 
   const clear = useCallback(() => setBodies([]), []);
   const reset = useCallback(() => {
-    nextId = 1;
     applyPreset("earth");
   }, [applyPreset]);
 
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let w = 0;
+    let h = 0;
+    let dpr = 1;
+    let S = 40;
+    let halfW = 10;
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      w = Math.max(1, rect.width);
+      h = Math.max(1, rect.height);
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      S = Math.max(8, (h - FLOOR_PAD - TOP_PAD) / WORLD_H);
+      halfW = w / 2 / S;
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+
+    const centerX = () => w / 2;
+    const floorY = () => h - FLOOR_PAD;
+
+    const toWorld = (clientX: number, clientY: number) => {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: (clientX - rect.left - rect.width / 2) / S,
+        y: (rect.height - FLOOR_PAD - (clientY - rect.top)) / S,
+      };
+    };
+
+    let dragSid = -1;
+    let lastPX = 0;
+    let lastPY = 0;
+    let lastPT = 0;
+    let dragVX = 0;
+    let dragVY = 0;
+
+    const findBody = (x: number, y: number, pad: number) => {
+      let best: SimBody | null = null;
+      let bestD = Infinity;
+      for (const b of simRef.current) {
+        const d = Math.hypot(b.x - x, b.y - y);
+        if (d <= b.r + pad && d < bestD) {
+          best = b;
+          bestD = d;
+        }
+      }
+      return best;
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      const p = toWorld(e.clientX, e.clientY);
+      const b = findBody(p.x, p.y, 8 / S);
+      if (!b) return;
+      dragSid = b.sid;
+      b.kin = true;
+      b.vx = 0;
+      b.vy = 0;
+      lastPX = p.x;
+      lastPY = p.y;
+      lastPT = performance.now();
+      dragVX = 0;
+      dragVY = 0;
+      canvas.setPointerCapture(e.pointerId);
+      canvas.style.cursor = "grabbing";
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      const p = toWorld(e.clientX, e.clientY);
+      if (dragSid < 0) {
+        const over = findBody(p.x, p.y, 6 / S);
+        canvas.style.cursor = over ? "grab" : "default";
+        return;
+      }
+      const b = simRef.current.find((item) => item.sid === dragSid);
+      if (!b) {
+        dragSid = -1;
+        return;
+      }
+      const now = performance.now();
+      const dt = Math.max(0.008, (now - lastPT) / 1000);
+      const vx = (p.x - lastPX) / dt;
+      const vy = (p.y - lastPY) / dt;
+      dragVX = dragVX * 0.55 + vx * 0.45;
+      dragVY = dragVY * 0.55 + vy * 0.45;
+      lastPX = p.x;
+      lastPY = p.y;
+      lastPT = now;
+      b.x = Math.max(-halfW + b.r, Math.min(halfW - b.r, p.x));
+      b.y = Math.max(b.r, Math.min(WORLD_H - b.r, p.y));
+    };
+
+    const releaseDrag = () => {
+      if (dragSid < 0) return;
+      const b = simRef.current.find((item) => item.sid === dragSid);
+      if (b) {
+        b.kin = false;
+        b.vx = Math.max(-30, Math.min(30, dragVX));
+        b.vy = Math.max(-30, Math.min(30, dragVY));
+      }
+      dragSid = -1;
+      canvas.style.cursor = "default";
+    };
+
+    canvas.addEventListener("pointerdown", onPointerDown);
+    canvas.addEventListener("pointermove", onPointerMove);
+    canvas.addEventListener("pointerup", releaseDrag);
+    canvas.addEventListener("pointercancel", releaseDrag);
+
+    const step = (dt: number) => {
+      const g = gravityRef.current;
+      const e = restitutionRef.current;
+      const list = simRef.current;
+
+      for (const b of list) {
+        if (b.kin) continue;
+        b.vy -= g * dt;
+        const damp = 1 - 0.15 * dt;
+        b.vx *= damp;
+        b.vy *= damp;
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+
+        if (b.y - b.r < 0) {
+          b.y = b.r;
+          if (b.vy < 0) {
+            b.vy = -b.vy * e;
+            if (Math.abs(b.vy) < 0.6) b.vy = 0;
+          }
+          b.vx *= 0.99;
+        }
+        if (b.y + b.r > WORLD_H) {
+          b.y = WORLD_H - b.r;
+          if (b.vy > 0) b.vy = -b.vy * e;
+        }
+        if (b.x - b.r < -halfW) {
+          b.x = -halfW + b.r;
+          if (b.vx < 0) b.vx = -b.vx * e;
+        } else if (b.x + b.r > halfW) {
+          b.x = halfW - b.r;
+          if (b.vx > 0) b.vx = -b.vx * e;
+        }
+      }
+
+      for (let i = 0; i < list.length; i++) {
+        const a = list[i]!;
+        for (let j = i + 1; j < list.length; j++) {
+          const b = list[j]!;
+          if (a.kin && b.kin) continue;
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const rr = a.r + b.r;
+          const d2 = dx * dx + dy * dy;
+          if (d2 >= rr * rr || d2 === 0) continue;
+          const d = Math.sqrt(d2);
+          const nx = dx / d;
+          const ny = dy / d;
+          const overlap = rr - d;
+
+          if (a.kin) {
+            b.x += nx * overlap;
+            b.y += ny * overlap;
+          } else if (b.kin) {
+            a.x -= nx * overlap;
+            a.y -= ny * overlap;
+          } else {
+            a.x -= nx * overlap * 0.5;
+            a.y -= ny * overlap * 0.5;
+            b.x += nx * overlap * 0.5;
+            b.y += ny * overlap * 0.5;
+          }
+
+          const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+          if (vn >= 0) continue;
+          if (a.kin) {
+            const imp = -(1 + e) * vn;
+            b.vx += imp * nx;
+            b.vy += imp * ny;
+          } else if (b.kin) {
+            const imp = -(1 + e) * vn;
+            a.vx -= imp * nx;
+            a.vy -= imp * ny;
+          } else {
+            const imp = (-(1 + e) * vn) / 2;
+            a.vx -= imp * nx;
+            a.vy -= imp * ny;
+            b.vx += imp * nx;
+            b.vy += imp * ny;
+          }
+        }
+      }
+    };
+
+    const drawBody = (b: SimBody) => {
+      const sx = centerX() + b.x * S;
+      const sy = floorY() - b.y * S;
+      const lift = Math.max(0, b.y - b.r);
+      const shadowAlpha = 0.3 * Math.max(0, 1 - lift / 7);
+      if (shadowAlpha > 0.015) {
+        ctx.fillStyle = `rgba(0,0,0,${shadowAlpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.ellipse(sx, floorY() - 3, b.r * S * 1.3, b.r * S * 0.3, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const [top, bottom] = SHAPE_FILL[b.shape];
+      const grad = ctx.createLinearGradient(sx, sy - b.r * S, sx, sy + b.r * S);
+      grad.addColorStop(0, top);
+      grad.addColorStop(1, bottom);
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = "rgba(0,0,0,0.35)";
+      ctx.lineWidth = 1;
+
+      ctx.beginPath();
+      if (b.shape === "sphere") {
+        ctx.arc(sx, sy, b.r * S, 0, Math.PI * 2);
+      } else if (b.shape === "box") {
+        const side = 0.8 * S;
+        roundRectPath(ctx, sx - side / 2, sy - side / 2, side, side, 0.06 * S);
+      } else if (b.shape === "cylinder") {
+        const cw = 0.7 * S;
+        const ch = 0.9 * S;
+        roundRectPath(ctx, sx - cw / 2, sy - ch / 2, cw, ch, 0.12 * S);
+      } else {
+        const cw = 0.56 * S;
+        const ch = 1.26 * S;
+        roundRectPath(ctx, sx - cw / 2, sy - ch / 2, cw, ch, cw / 2);
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.save();
+      ctx.globalAlpha = 0.3;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      if (b.shape === "sphere") {
+        ctx.arc(sx - b.r * S * 0.3, sy - b.r * S * 0.35, b.r * S * 0.3, 0, Math.PI * 2);
+      } else {
+        ctx.ellipse(sx - b.r * S * 0.2, sy - b.r * S * 0.55, b.r * S * 0.4, b.r * S * 0.14, 0, 0, Math.PI * 2);
+      }
+      ctx.fill();
+      ctx.restore();
+    };
+
+    const draw = () => {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#090b0e";
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = centerX();
+      const fy = floorY();
+
+      const kMax = Math.ceil(halfW) + 1;
+      ctx.lineWidth = 1;
+      for (let k = -kMax; k <= kMax; k++) {
+        const x = Math.round(cx + k * S) + 0.5;
+        const section = ((k % 4) + 4) % 4 === 0;
+        ctx.strokeStyle = section ? "#242a33" : "#1a1e25";
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, fy);
+        ctx.stroke();
+      }
+      for (let yUnit = 1; yUnit <= WORLD_H; yUnit++) {
+        const y = Math.round(fy - yUnit * S) + 0.5;
+        const section = yUnit % 4 === 0;
+        ctx.strokeStyle = section ? "#394049" : "#1a1e25";
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "#111318";
+      ctx.fillRect(0, fy, w, h - fy);
+      ctx.strokeStyle = "#2a2f38";
+      ctx.beginPath();
+      ctx.moveTo(0, fy + 0.5);
+      ctx.lineTo(w, fy + 0.5);
+      ctx.stroke();
+      ctx.strokeStyle = "#1a1e25";
+      for (let k = -kMax; k <= kMax; k++) {
+        const x = Math.round(cx + k * S) + 0.5;
+        ctx.beginPath();
+        ctx.moveTo(x, fy + 1);
+        ctx.lineTo(x, h);
+        ctx.stroke();
+      }
+
+      for (const b of simRef.current) drawBody(b);
+    };
+
+    let raf = 0;
+    let lastT = performance.now();
+    let acc = 0;
+    let frames = 0;
+    let fpsMark = lastT;
+
+    const frame = (now: number) => {
+      raf = requestAnimationFrame(frame);
+      const dt = Math.min(0.05, (now - lastT) / 1000);
+      lastT = now;
+
+      if (pausedRef.current) {
+        acc = 0;
+      } else {
+        acc += dt;
+        let iter = 0;
+        while (acc >= FIXED_DT && iter < 12) {
+          step(FIXED_DT);
+          acc -= FIXED_DT;
+          iter++;
+        }
+      }
+
+      draw();
+
+      frames += 1;
+      if (now - fpsMark >= 500) {
+        setFps(Math.round((frames * 1000) / (now - fpsMark)));
+        frames = 0;
+        fpsMark = now;
+      }
+    };
+    raf = requestAnimationFrame(frame);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      canvas.removeEventListener("pointerdown", onPointerDown);
+      canvas.removeEventListener("pointermove", onPointerMove);
+      canvas.removeEventListener("pointerup", releaseDrag);
+      canvas.removeEventListener("pointercancel", releaseDrag);
+    };
+  }, []);
+
   return (
     <div className="relative h-dvh overflow-hidden bg-background text-foreground">
+      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full touch-none" />
+
       <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-3 sm:p-4">
         <div className="pointer-events-auto flex items-center justify-between gap-3">
           <div>
@@ -316,190 +723,8 @@ export default function PhysicsPlayground() {
         <span>Gravity</span>
         <span>Collision</span>
       </div>
-
-      <Canvas
-        shadows={!isMobile}
-        dpr={isMobile ? [1, 1.25] : [1, 1.75]}
-        camera={{ position: [7.5, 6.5, 9], fov: 45 }}
-        gl={{ antialias: !isMobile, powerPreference: "high-performance" }}
-        onCreated={({ gl }) => {
-          gl.shadowMap.type = THREE.PCFShadowMap;
-        }}
-      >
-        <color attach="background" args={["#050505"]} />
-        <ambientLight intensity={0.45} />
-        <directionalLight
-          position={[8, 12, 6]}
-          intensity={1.15}
-          castShadow={!isMobile}
-          shadow-mapSize-width={1024}
-          shadow-mapSize-height={1024}
-        />
-        <Suspense fallback={null}>
-          <Physics gravity={[0, -gravity, 0]} paused={paused} interpolate>
-            <Ground restitution={restitution} />
-            {bodies.map((b) => (
-              <PlayBody
-                key={b.id}
-                spec={b}
-                restitution={restitution}
-                onDrag={setDragging}
-              />
-            ))}
-          </Physics>
-        </Suspense>
-        <Grid
-          args={[24, 24]}
-          cellSize={1}
-          cellThickness={0.6}
-          sectionSize={4}
-          sectionThickness={1}
-          fadeDistance={28}
-          cellColor="#2a2a32"
-          sectionColor="#3a3a44"
-          position={[0, 0.02, 0]}
-        />
-        <OrbitControls
-          enabled={!dragging}
-          makeDefault
-          minDistance={4}
-          maxDistance={28}
-          maxPolarAngle={Math.PI / 2.05}
-          enableDamping
-        />
-        <FpsReporter onFps={setFps} />
-      </Canvas>
     </div>
   );
-}
-
-function Ground({ restitution }: { restitution: number }) {
-  return (
-    <RigidBody type="fixed" restitution={restitution} friction={0.9} colliders="cuboid">
-      <mesh receiveShadow position={[0, -0.25, 0]}>
-        <boxGeometry args={[40, 0.5, 40]} />
-        <meshStandardMaterial color="#111114" roughness={0.92} metalness={0.05} />
-      </mesh>
-    </RigidBody>
-  );
-}
-
-function PlayBody({
-  spec,
-  restitution,
-  onDrag,
-}: {
-  spec: BodySpec;
-  restitution: number;
-  onDrag: (v: boolean) => void;
-}) {
-  const body = useRef<RapierRigidBody>(null);
-  const dragging = useRef(false);
-  const last = useRef(new THREE.Vector3());
-  const vel = useRef(new THREE.Vector3());
-  const { camera, gl } = useThree();
-  const plane = useMemo(() => new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), []);
-  const raycaster = useMemo(() => new THREE.Raycaster(), []);
-  const pointer = useMemo(() => new THREE.Vector2(), []);
-  const hit = useMemo(() => new THREE.Vector3(), []);
-
-  useEffect(() => {
-    const move = (e: PointerEvent) => {
-      if (!dragging.current || !body.current) return;
-      const rect = gl.domElement.getBoundingClientRect();
-      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-      raycaster.setFromCamera(pointer, camera);
-      plane.constant = -last.current.y;
-      if (raycaster.ray.intersectPlane(plane, hit)) {
-        vel.current.copy(hit).sub(last.current);
-        last.current.copy(hit);
-        body.current.setNextKinematicTranslation({
-          x: hit.x,
-          y: Math.max(0.4, hit.y),
-          z: hit.z,
-        });
-      }
-    };
-    const up = () => {
-      if (!dragging.current || !body.current) return;
-      dragging.current = false;
-      onDrag(false);
-      body.current.setBodyType(RigidBodyType.Dynamic, true);
-      body.current.setLinvel(
-        { x: vel.current.x * 28, y: vel.current.y * 28, z: vel.current.z * 28 },
-        true,
-      );
-    };
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", up);
-    return () => {
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", up);
-    };
-  }, [camera, gl, hit, onDrag, plane, pointer, raycaster]);
-
-  const color =
-    spec.shape === "sphere"
-      ? "#4c8dff"
-      : spec.shape === "box"
-        ? "#d4d4d8"
-        : spec.shape === "cylinder"
-          ? "#7dd3fc"
-          : "#f5f5f5";
-
-  const collider =
-    spec.shape === "sphere" ? "ball" : spec.shape === "box" ? "cuboid" : "hull";
-
-  return (
-    <RigidBody
-      ref={body}
-      position={spec.position}
-      colliders={collider}
-      restitution={restitution}
-      friction={0.45}
-      mass={1}
-      linearDamping={0.15}
-      angularDamping={0.15}
-    >
-      <mesh
-        castShadow
-        onPointerDown={(e) => {
-          e.stopPropagation();
-          if (!body.current) return;
-          dragging.current = true;
-          onDrag(true);
-          const t = body.current.translation();
-          last.current.set(t.x, t.y, t.z);
-          plane.constant = -t.y;
-          body.current.setBodyType(RigidBodyType.KinematicPositionBased, true);
-        }}
-      >
-        {spec.shape === "sphere" ? <sphereGeometry args={[0.45, 24, 16]} /> : null}
-        {spec.shape === "box" ? <boxGeometry args={[0.8, 0.8, 0.8]} /> : null}
-        {spec.shape === "cylinder" ? (
-          <cylinderGeometry args={[0.35, 0.35, 0.9, 20]} />
-        ) : null}
-        {spec.shape === "capsule" ? <capsuleGeometry args={[0.28, 0.7, 8, 16]} /> : null}
-        <meshStandardMaterial color={color} roughness={0.35} metalness={0.12} />
-      </mesh>
-    </RigidBody>
-  );
-}
-
-function FpsReporter({ onFps }: { onFps: (n: number) => void }) {
-  const frames = useRef(0);
-  const last = useRef(performance.now());
-  useFrame(() => {
-    frames.current += 1;
-    const now = performance.now();
-    if (now - last.current >= 500) {
-      onFps(Math.round((frames.current * 1000) / (now - last.current)));
-      frames.current = 0;
-      last.current = now;
-    }
-  });
-  return null;
 }
 
 function Toolbar({
